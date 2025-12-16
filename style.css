@@ -1,8 +1,8 @@
-/* Temel Ayarlar ve Değişkenler */
+/* --- TEMEL AYARLAR --- */
 :root {
     --primary-color: #00a8cc; /* Temiz su mavisi */
-    --secondary-color: #0c2d48; /* Koyu lacivert (Metinler için) */
-    --bg-light: #f4f8fb; /* Çok açık mavi-gri arka plan */
+    --secondary-color: #0c2d48; /* Koyu lacivert */
+    --bg-light: #f4f8fb;
     --white: #ffffff;
     --text-color: #333;
 }
@@ -10,7 +10,7 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; /* Bu satır taşmaları engellemek için çok önemli */
 }
 
 body {
@@ -18,6 +18,7 @@ body {
     line-height: 1.6;
     color: var(--text-color);
     background-color: var(--white);
+    overflow-x: hidden; /* Yatay kaydırmayı engeller */
 }
 
 a { text-decoration: none; color: inherit; }
@@ -29,31 +30,35 @@ ul { list-style: none; }
     padding: 0 20px;
 }
 
-/* Header & Navbar */
+/* --- HEADER & NAVBAR --- */
 header {
     background: var(--white);
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     position: sticky;
     top: 0;
     z-index: 1000;
+    height: 80px;
+    width: 100%;
 }
 
 .navbar {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* Logo solda, menü sağda */
     align-items: center;
-    height: 80px;
+    height: 100%;
 }
 
 .logo h1 {
     color: var(--secondary-color);
     font-size: 24px;
+    white-space: nowrap; /* Logonun alt satıra geçmesini engeller */
 }
 
 .logo span {
     color: var(--primary-color);
 }
 
+/* Masaüstü Menü Görünümü */
 .nav-links {
     display: flex;
     align-items: center;
@@ -67,26 +72,37 @@ header {
     font-weight: 600;
     color: var(--secondary-color);
     transition: 0.3s;
+    font-size: 16px;
 }
 
 .nav-links a:hover {
     color: var(--primary-color);
 }
 
+/* Randevu Butonu */
 .nav-btn {
     background-color: var(--primary-color);
     color: var(--white) !important;
     padding: 10px 20px;
     border-radius: 5px;
+    display: inline-block;
 }
 
 .nav-btn:hover {
     background-color: #008ba8;
 }
 
-/* Hero Section */
+/* Hamburger Menü İkonu (Masaüstünde Gizli) */
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+/* --- HERO BÖLÜMÜ --- */
 .hero {
-    /* Arka plana temiz bir araç görseli */
+    /* Görseli düzelttik: Arka plan resmi tam oturacak */
     background: linear-gradient(rgba(12, 45, 72, 0.7), rgba(12, 45, 72, 0.7)), url('https://images.unsplash.com/photo-1605164661537-84af99c9632e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
     background-size: cover;
     background-position: center;
@@ -96,6 +112,7 @@ header {
     justify-content: center;
     text-align: center;
     color: var(--white);
+    padding: 0 20px;
 }
 
 .hero-text h2 {
@@ -115,21 +132,13 @@ header {
     border-radius: 30px;
     font-size: 1.1rem;
     font-weight: bold;
+    display: inline-block;
     transition: transform 0.2s;
 }
 
-.btn-primary:hover {
-    transform: scale(1.05);
-}
-
-/* Bölüm Genel Ayarları */
-.section {
-    padding: 60px 0;
-}
-
-.bg-light {
-    background-color: var(--bg-light);
-}
+/* --- DİĞER BÖLÜMLER --- */
+.section { padding: 60px 0; }
+.bg-light { background-color: var(--bg-light); }
 
 .section-title {
     text-align: center;
@@ -148,7 +157,7 @@ header {
     margin: 10px auto 0;
 }
 
-/* Hizmetler Grid */
+/* Grid Yapısı */
 .grid-3 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -160,11 +169,6 @@ header {
     border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    transition: transform 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
 }
 
 .card img {
@@ -173,143 +177,123 @@ header {
     object-fit: cover;
 }
 
-.card-body {
-    padding: 20px;
-    text-align: center;
-}
-
-.card-body h3 {
-    color: var(--secondary-color);
-    margin-bottom: 10px;
-}
+.card-body { padding: 20px; text-align: center; }
 
 /* Fiyat Tablosu */
-.price-table-wrapper {
-    overflow-x: auto; /* Mobilde taşarsa kaydırma ekler */
-}
-
+.price-table-wrapper { overflow-x: auto; }
 .price-table {
     width: 100%;
     border-collapse: collapse;
     background: var(--white);
-    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    min-width: 500px; /* Mobilde tabloyu sıkıştırmaz, kaydırır */
 }
-
-.price-table thead {
-    background-color: var(--secondary-color);
-    color: var(--white);
-}
-
 .price-table th, .price-table td {
     padding: 15px;
     text-align: left;
     border-bottom: 1px solid #ddd;
 }
+.price-table thead { background-color: var(--secondary-color); color: var(--white); }
 
-.price-table tr:hover {
-    background-color: #f1f1f1;
-}
-
-.price-note {
-    margin-top: 10px;
-    font-size: 0.9rem;
-    color: #666;
-    font-style: italic;
-}
-
-/* Galeri Grid */
+/* Galeri */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Mobilde daha küçük resimler */
+    gap: 10px;
 }
-
 .gallery-grid img {
     width: 100%;
-    height: 250px;
+    height: 200px;
     object-fit: cover;
     border-radius: 8px;
-    transition: opacity 0.3s;
-}
-
-.gallery-grid img:hover {
-    opacity: 0.8;
 }
 
 /* Footer */
 footer {
     background-color: var(--secondary-color);
     color: var(--white);
-    padding: 40px 0 10px;
+    padding: 40px 0 20px;
+    text-align: center;
 }
 
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-	/* --- MOBİL UYUMLULUK (RESPONSIVE) --- */
+/* ------------------------------------------- */
+/* --- MOBİL UYUMLULUK (RESPONSIVE) KODLARI --- */
+/* ------------------------------------------- */
 
-/* Varsayılan olarak menü butonunu gizle (Masaüstü için) */
-.menu-toggle {
-    display: none;
-    font-size: 1.8rem;
-    color: var(--secondary-color);
-    cursor: pointer;
-}
-
-/* Tablet ve Mobil Ekranlar (768px ve altı) */
 @media screen and (max-width: 768px) {
     
-    /* 1. Navbar Düzenlemesi */
-    .nav-links {
+    /* 1. Navbar'ı Düzeltme */
+    .menu-toggle {
+        display: block; /* Hamburger menüyü göster */
         position: absolute;
-        top: 80px; /* Header yüksekliği kadar aşağıda başla */
-        right: 0;
-        background-color: var(--white);
-        width: 100%; /* Tüm genişliği kapla */
-        flex-direction: column; /* Yan yana değil alt alta diz */
-        align-items: center;
-        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
-        display: none; /* Başlangıçta gizli */
-        padding: 20px 0;
+        right: 20px;
+        top: 25px;
     }
 
-    /* JavaScript ile 'active' sınıfı eklenince göster */
-    .nav-links.active {
+    .nav-links {
+        /* Menüyü normal akıştan çıkarıp "uçuruyoruz" */
+        position: fixed; 
+        top: 80px; /* Header yüksekliği kadar aşağı */
+        right: 0;
+        height: calc(100vh - 80px); /* Ekranın geri kalanı */
+        background-color: var(--white);
+        
         display: flex;
+        flex-direction: column; /* Alt alta diz */
+        align-items: center; /* Ortala */
+        justify-content: flex-start; /* Üstten başla */
+        padding-top: 50px;
+        
+        width: 100%; /* Genişlik %100 olsun */
+        transform: translateX(100%); /* Ekranın sağına gizle */
+        transition: transform 0.3s ease-in-out;
+        box-shadow: none;
+    }
+
+    /* Javascript 'active' sınıfını ekleyince bu çalışır */
+    .nav-links.active {
+        transform: translateX(0%); /* Ekrana getir */
     }
 
     .nav-links li {
-        margin: 15px 0; /* Linkler arası boşluk */
+        margin: 25px 0; /* Linkler arası boşluk */
+        opacity: 0; /* Animasyon için gizle */
+        animation: navLinkFade 0.5s ease forwards 0.3s;
+    }
+    
+    /* Butonu mobilde normal link gibi göster ama stilli */
+    .nav-btn {
+        width: 100%;
+        text-align: center;
     }
 
-    .menu-toggle {
-        display: block; /* Hamburger ikonunu göster */
-    }
-
-    /* 2. Hero Alanı (Büyük Görsel) Ayarları */
+    /* 2. Hero Alanı Düzeltme */
     .hero-text h2 {
-        font-size: 2rem; /* Başlığı küçült */
+        font-size: 1.8rem; /* Başlığı küçült */
+        line-height: 1.2;
     }
     
     .hero-text p {
         font-size: 1rem;
-        padding: 0 10px;
     }
 
     /* 3. Genel Düzenlemeler */
+    .grid-3 {
+        grid-template-columns: 1fr; /* Kartları tek sütun yap */
+    }
+
     .section-title {
         font-size: 2rem;
     }
+}
 
-    /* Kartların mobilde tam genişlikte olması */
-    .grid-3 {
-        grid-template-columns: 1fr; /* Tek sütun yap */
+/* Menü Linklerinin geliş animasyonu */
+@keyframes navLinkFade {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
     }
-
-    /* Fiyat tablosu yazı boyutu */
-    .price-table th, .price-table td {
-        padding: 10px;
-        font-size: 0.9rem;
+    to {
+        opacity: 1;
+        transform: translateX(0);
     }
 }
